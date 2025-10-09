@@ -1,4 +1,6 @@
 # Nuxt Minimal Starter
+npx nuxi cleanup && npm run dev
+
 
 Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
