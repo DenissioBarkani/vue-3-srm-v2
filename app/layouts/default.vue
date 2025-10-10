@@ -9,7 +9,6 @@ console.log(123)
     <section class="grid" style="min-height: 100vh">
         <LayoutSidebar />
         <div>
-            11323132 helllpo
             <slot></slot>
         </div>
     </section>
