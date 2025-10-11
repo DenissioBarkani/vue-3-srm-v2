@@ -1,0 +1,28 @@
+export interface ICard {
+	id: string
+	name: string
+	price: number
+	$createdAt: string
+	companyName: string
+	status: string
+}
+
+const defaultValue: { card: ICard | null; isOpen: boolean } = {
+	card: null,
+	isOpen: false,
+}
+
+export const useDealSlideStore = defineStore('deal-slide', {
+	state: () => defaultValue,
+	actions: {
+		clear() {
+			this.$patch(defaultValue)
+		},
+		set(card: ICard) {
+			this.$patch({ card, isOpen: true })
+		},
+		toggle() {
+			this.isOpen = !this.isOpen
+		},
+	},
+})

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { account } from "~/lib/appwrite";
+import { useAuthStore, useIsLoadingStore } from "~/store/auth.store";
+import { v4 as uuid } from 'uuid'
 useHead({
     title: "Login",
 });
@@ -6,36 +9,34 @@ const emailRef = ref("");
 const passwordRef = ref("");
 const nameRef = ref("");
 
-// const isLoadingStore = useIsLoadingStore()
-// const authStore = useAuthStore()
-// const router = useRouter()
-
+const isLoadingStore = useIsLoadingStore();
+const authStore = useAuthStore();
+const router = useRouter();
 
 const login = async () => {
-	// isLoadingStore.set(true)
-	// await account.createEmailSession(emailRef.value, passwordRef.value)
-	// const response = await account.get()
-	// if (response) {
-	// 	authStore.set({
-	// 		email: response.email,
-	// 		name: response.name,
-	// 		status: response.status,
-	// 	})
-	// }
+    isLoadingStore.set(true);
+    await account.createEmailPasswordSession(emailRef.value, passwordRef.value);
+    const response = await account.get();
+    if (response) {
+        authStore.set({
+            email: response.email,
+            name: response.name,
+            status: response.status, 
+        });
+    }
 
-	// emailRef.value = ''
-	// passwordRef.value = ''
-	// nameRef.value = ''
+    emailRef.value = ''
+    passwordRef.value = ''
+    nameRef.value = ''
 
-	// await router.push('/')
-	// isLoadingStore.set(false)
-}
+    await router.push('/')
+    isLoadingStore.set(false)
+};
 
 const register = async () => {
-	// await account.create(uuid(), emailRef.value, passwordRef.value, nameRef.value)
-	// await login()
-}
-
+    await account.create(uuid(), emailRef.value, passwordRef.value, nameRef.value)
+    await login()
+};
 </script>
 
 <template>
@@ -63,8 +64,8 @@ const register = async () => {
                     v-model="nameRef"
                 />
                 <div class="flex items-center justify-center gap-5">
-                    <UiButton type="button" @click="">Login</UiButton>
-                    <UiButton type="button" @click="">Register</UiButton>
+                    <UiButton type="button" @click="login">Login</UiButton>
+                    <UiButton type="button" @click="register">Register</UiButton>
                 </div>
             </form>
         </div>
