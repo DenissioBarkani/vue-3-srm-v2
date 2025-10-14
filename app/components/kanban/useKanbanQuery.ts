@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/vue-query";
 import { DB } from "~/lib/appwrite";
 import { COLLECTION_DEALS, DB_ID } from "~~/app.constants";
 import { KANBAN_DATA } from "./kanban.data";
-import type { ICard } from "./kanban.types";
+import type { ICard, IColumn } from "./kanban.types";
 import type { IDeal } from "~/types/deals.types";
 
 export function useKanbanQuery() {
@@ -10,7 +10,10 @@ export function useKanbanQuery() {
         queryKey: ["deals"],
         queryFn: () => DB.listDocuments(DB_ID, COLLECTION_DEALS),
         select(data) {
-            const newBoord = [...KANBAN_DATA];
+            const newBoord: IColumn[] = KANBAN_DATA.map(column => ({
+                ...column,
+                items: [],
+            }));
             const deals = data.documents as unknown as IDeal[];
             console.log(deals);
 
