@@ -29,6 +29,7 @@ console.log(data);
                         {{ column.name }}
                     </div>
                     <div>
+                        <KanbanCreateDeal :refetch="refetch" :status="column.id"/>
                         <ui-card
                             v-for="card in column.items"
                             :key="card.id"
