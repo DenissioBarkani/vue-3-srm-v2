@@ -19,6 +19,7 @@ export default defineNuxtConfig({
             },
         ],
         "@nuxt/icon",
+        "@nuxt/ui",
         "@pinia/nuxt",
         [
             "@vee-validate/nuxt",

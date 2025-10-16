@@ -8,42 +8,44 @@ import type { EnumStatus } from "~/types/deals.types";
 import { COLLECTION_DEALS, DB_ID } from "~~/app.constants";
 import { DB } from "~/lib/appwrite";
 import { generateColumnStyle } from "~/components/kanban/generate-gradient";
+import { useDealSlideStore } from "~/store/deal-slide.store";
+import KanbanSlideover from "~/components/kanban/slideover/Slideover.vue";
 useSeoMeta({
     title: "Home | CRM System",
 });
 const dragCardRef = ref<ICard | null>(null);
 const sourceColumnRef = ref<IColumn | null>(null);
 const { data, isLoading, refetch } = useKanbanQuery();
-// const store = useDealSlideStore()
+const store = useDealSlideStore();
 type TypeMutationVariables = {
-	docId: string
-	status?: EnumStatus
-}
+    docId: string;
+    status?: EnumStatus;
+};
 
 const { mutate } = useMutation({
-	mutationKey: ['move card'],
-	mutationFn: ({ docId, status }: TypeMutationVariables) =>
-		DB.updateDocument(DB_ID, COLLECTION_DEALS, docId, {
-			status,
-		}),
-	onSuccess: () => {
-		refetch()
-	},
-})
+    mutationKey: ["move card"],
+    mutationFn: ({ docId, status }: TypeMutationVariables) =>
+        DB.updateDocument(DB_ID, COLLECTION_DEALS, docId, {
+            status,
+        }),
+    onSuccess: () => {
+        refetch();
+    },
+});
 
 function handleDragStart(card: ICard, column: IColumn) {
-    dragCardRef.value = card
-    sourceColumnRef.value = column
+    dragCardRef.value = card;
+    sourceColumnRef.value = column;
 }
 
 function handleDragOver(event: DragEvent) {
-	event.preventDefault()
+    event.preventDefault();
 }
 
 function handleDrop(targetColumn: IColumn) {
-	if (dragCardRef.value && sourceColumnRef.value) {
-		mutate({ docId: dragCardRef.value.id, status: targetColumn.id })
-	}
+    if (dragCardRef.value && sourceColumnRef.value) {
+        mutate({ docId: dragCardRef.value.id, status: targetColumn.id });
+    }
 }
 
 console.log(data);
@@ -59,25 +61,29 @@ console.log(data);
                     :key="column.id"
                     class="min-h-screen"
                     @dragover="handleDragOver"
-                    @drop="()=> handleDrop(column)"
+                    @drop="() => handleDrop(column)"
                 >
                     <div
-                        class="rounded bg-slate-700 py-1 px-5 mb-2 text-center" :style="generateColumnStyle(index, data?.length)"
+                        class="rounded bg-slate-700 py-1 px-5 mb-2 text-center"
+                        :style="generateColumnStyle(index, data?.length)"
                     >
                         {{ column.name }}
                     </div>
                     <div>
-                        <KanbanCreateDeal :refetch="refetch" :status="column.id"/>
+                        <KanbanCreateDeal
+                            :refetch="refetch"
+                            :status="column.id"
+                        />
                         <ui-card
                             v-for="card in column.items"
                             :key="card.id"
                             class="mb-3"
                             draggable="true"
-                            @dragstart="()=> handleDragStart(card, column)"
+                            @dragstart="() => handleDragStart(card, column)"
                         >
                             <UiCardHeader
                                 role="button"
-                              
+                                @click="store.set(card)"
                             >
                                 <UiCardTitle>{{ card.name }}</UiCardTitle>
 
@@ -101,5 +107,6 @@ console.log(data);
                 </div>
             </div>
         </div>
+        <KanbanSlideover/>
     </div>
 </template>
