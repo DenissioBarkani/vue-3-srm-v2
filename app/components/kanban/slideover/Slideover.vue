@@ -4,43 +4,50 @@ import { useDealSlideStore } from "~/store/deal-slide.store";
 // const first = ref(false)
 // const second = ref(false)
 
-// const store = useDealSlideStore();
+const store = useDealSlideStore();
 
-// const isLocalOpen = computed({
-//     get: () => store.isOpen,
-//     set: (value) => {
-//         store.isOpen = value;
-//     },
-// });
+const isLocalOpen = computed({
+    get: () => store.isOpen,
+    set: (value) => {
+        store.isOpen = value;
+    },
+});
 
-const open = ref(false);
+// const open = ref(false);
 </script>
 
 <template>
     <USlideover
-        v-model:open="open"
-        title="Slideover with footer"
-        description="This is useful when you want a form in a Slideover."
+        v-model:open="isLocalOpen"
+        title="Детали сделки"
+        variant="solid"
+        description="Просмотр и редактирование информации о сделке"
         :ui="{
-            overlay: 'bg-black/40 dark:bg-black/60',
-            panel: 'bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100',
-            header: 'border-b border-border dark:border-neutral-800',
-            body: 'p-4', // при желании: 'p-4 text-neutral-900 dark:text-neutral-100'
-            footer: 'justify-end border-t border-border dark:border-neutral-800',
+            overlay: 'bg-black/70',
+            content:
+                'bg-gray-900 text-white border border-gray-700 rounded-l-xl shadow-2xl',
+            header: 'border-b border-gray-700 px-6 py-4 bg-gray-900',
+            body: 'px-6 py-5 bg-gray-900',
+            footer: 'border-t border-gray-700 px-6 py-4 flex gap-3 bg-gray-900',
+            title: 'text-lg font-semibold text-white',
+            description: 'text-sm text-gray-300',
         }"
     >
-        <UButton label="Open" color="neutral" variant="solid" />
+        <!-- <UButton label="Открыть детали" color="primary" variant="solid" /> -->
 
-        <template #body> 123 ADSdfsdfdskjfj dfjadjasdja </template>
+        <template #body>
+            <div class="h-full">
+                <KanbanSlideoverTop />
+            </div>
+        </template>
 
         <template #footer="{ close }">
             <UButton
-                label="Cancel"
+                label="Отмена"
                 color="neutral"
                 variant="outline"
                 @click="close"
             />
-            <UButton label="Submit" color="neutral" />
         </template>
     </USlideover>
 </template>

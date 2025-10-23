@@ -5,7 +5,6 @@ export default defineNuxtConfig({
     modules: [
         "@nuxt/image",
         "nuxt-icons",
-        "@nuxtjs/tailwindcss",
         "shadcn-nuxt",
         [
             "@nuxtjs/google-fonts",

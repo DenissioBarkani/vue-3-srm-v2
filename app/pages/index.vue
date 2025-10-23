@@ -82,8 +82,7 @@ console.log(data);
                             @dragstart="() => handleDragStart(card, column)"
                         >
                             <UiCardHeader
-                                role="button"
-                                @click="store.set(card)"
+                               role="button" @click="store.set(card)"
                             >
                                 <UiCardTitle>{{ card.name }}</UiCardTitle>
 
