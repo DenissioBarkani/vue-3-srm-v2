@@ -52,7 +52,13 @@ console.log(data);
 </script>
 <template>
     <div class="p-10">
-        <h1 class="font-bold text-2xl mb-10">CRM System by RED Group</h1>
+        <h1 class="font-bold text-custom-xl mb-10">CRM System by RED Group</h1>
+
+
+        <h2 class=" text-h">
+           CRM System by RED Group
+        </h2>
+
         <div v-if="isLoading">Loading...</div>
         <div v-else>
             <div class="grid grid-cols-5 gap-16">
@@ -82,7 +88,8 @@ console.log(data);
                             @dragstart="() => handleDragStart(card, column)"
                         >
                             <UiCardHeader
-                               role="button" @click="store.set(card)"
+                                role="button"
+                                @click="store.set(card)"
                             >
                                 <UiCardTitle>{{ card.name }}</UiCardTitle>
 
@@ -106,6 +113,6 @@ console.log(data);
                 </div>
             </div>
         </div>
-        <KanbanSlideover/>
+        <KanbanSlideover />
     </div>
 </template>

@@ -43,11 +43,17 @@
     --color-sidebar-ring: var(--sidebar-ring);
 
     
+    --color-sidebar-xb: var(--foreground);
+    --radius-xll2: calc(var(--radius) + 20px);
+
+    --spacing-govno: 20px;
+    --font-serif: "Times New Roman", Georgia, serif;
+
+
 }
 
 /* Fix: CSS root selector should be :root, not ::root */
 :root {
-
     --background: #0b1120;
     --foreground: #ffffff;
 
@@ -81,6 +87,43 @@
     --radius: 0.5rem;
 }
 
+
+.font-inter {
+  font-family: "Inter", sans-serif;
+}
+
+.font-bebas {
+  font-family: "Bebas Neue", sans-serif;
+}
+
+.text-h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 3rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.text-h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.text-h3 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.text-body {
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;
@@ -89,5 +132,14 @@
     body {
         @apply bg-background text-foreground;
         font-family: "Lato", sans-serif;
+    }
+}
+
+@layer utilities {
+    .text-override-lg {
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
     }
 }
